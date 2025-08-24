@@ -3,7 +3,7 @@ package post
 import (
 	"context"
 
-	"github.com/kr0106686/bbs/internal/entity"
+	"github.com/kr0106686/entity"
 	"gorm.io/gorm"
 )
 
@@ -32,5 +32,5 @@ func (r *Repo) Delete(id int) (int, error) {
 
 func (r *Repo) Update(p *entity.Post) (int, error) {
 	ctx := context.Background()
-	return gorm.G[entity.Post](r.db).Where("id = ?", p.ID).Updates(ctx, entity.Post(*p))
+	return gorm.G[entity.Post](r.db).Where("id = ?", p.Id).Updates(ctx, entity.Post{Id: p.Id, Title: p.Title, Content: p.Content, Name: p.Name, Hitcount: p.Hitcount, Created: p.Created})
 }

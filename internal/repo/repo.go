@@ -1,8 +1,8 @@
 package repo
 
 import (
-	"github.com/kr0106686/bbs/internal/entity"
 	"github.com/kr0106686/bbs/internal/repo/post"
+	"github.com/kr0106686/entity"
 	"gorm.io/gorm"
 )
 
