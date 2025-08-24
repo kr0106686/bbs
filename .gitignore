@@ -2,3 +2,4 @@
 mocks
 pkg
 *test.go
+tests
