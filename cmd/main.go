@@ -5,6 +5,8 @@ import (
 	"net"
 
 	"github.com/kr0106686/bbs/config"
+	"github.com/kr0106686/bbs/internal/repo"
+	db "github.com/kr0106686/bbs/pkg"
 	"google.golang.org/grpc"
 )
 
@@ -13,6 +15,13 @@ func main() {
 	if err != nil {
 		log.Fatalf("faild config load: %s", err)
 	}
+
+	db, err := db.New(db.Config(cfg.DB))
+	if err != nil {
+		log.Fatalf("faild connect db: %v", err)
+	}
+
+	repo.NewPost(db)
 
 	app := grpc.NewServer()
 
