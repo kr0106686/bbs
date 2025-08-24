@@ -18,8 +18,11 @@ func New(r repo.Post) *Service {
 }
 
 func (s *Service) Create(ctx context.Context, req *pb.CreateRequest) (*pb.CreateResponse, error) {
-	// s.repo.Create()
-	return &pb.CreateResponse{}, nil
+	err := s.repo.Create(req.Post)
+	if err != nil {
+		return nil, err
+	}
+	return &pb.CreateResponse{Id: req.Post.Id}, nil
 }
 
 func (s *Service) FindByID(ctx context.Context, req *pb.FindByIDRequest) (*pb.FindByIDResponse, error) {
@@ -37,9 +40,17 @@ func (s *Service) FindByID(ctx context.Context, req *pb.FindByIDRequest) (*pb.Fi
 }
 
 func (s *Service) Update(ctx context.Context, req *pb.UpdateRequest) (*pb.UpdateResponse, error) {
-	return &pb.UpdateResponse{}, nil
+	row, err := s.repo.Update(req.Post)
+	if err != nil {
+		return nil, err
+	}
+	return &pb.UpdateResponse{Row: int64(row)}, nil
 }
 
 func (s *Service) Delete(ctx context.Context, req *pb.DeleteRequest) (*pb.DeleteResponse, error) {
-	return &pb.DeleteResponse{}, nil
+	row, err := s.repo.Delete(int(req.Id))
+	if err != nil {
+		return nil, err
+	}
+	return &pb.DeleteResponse{Row: int64(row)}, nil
 }

@@ -27,7 +27,7 @@ func (r *Repo) Create(p *entity.Post) error {
 
 func (r *Repo) Delete(id int) (int, error) {
 	ctx := context.Background()
-	return gorm.G[entity.Post](r.db).Where("id = ?", 2).Delete(ctx)
+	return gorm.G[entity.Post](r.db).Where("id = ?", id).Delete(ctx)
 }
 
 func (r *Repo) Update(p *entity.Post) (int, error) {

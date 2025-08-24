@@ -29,6 +29,7 @@ func Run(cfg *config.Config) {
 		log.Fatalf("failed to listen: %s", err)
 	}
 
+	log.Printf("🚀 gRPC server listening on :%s", cfg.Port)
 	if err := app.Serve(lis); err != nil {
 		log.Fatalf("failed to serve: %v", err)
 	}
