@@ -3,3 +3,4 @@ mocks
 pkg
 *test.go
 tests
+build.sh
